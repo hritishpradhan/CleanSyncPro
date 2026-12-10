@@ -1,0 +1,325 @@
+﻿@using CleanSyncPro.Frontend.Models.IdentityAccessManagement
+@{
+    ViewData["Title"] = "IAM Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/css/iam-dashboard.css" />
+@{
+    // Get real-time data from AdminController
+    var dashboardStats = ViewBag.DashboardStats as dynamic;
+    var users = ViewBag.Users as List<UserDirectoryItem> ?? new List<UserDirectoryItem>();
+    var roles = ViewBag.Roles as List<RoleItem> ?? new List<RoleItem>();
+    var securityAlerts = ViewBag.SecurityAlerts as List<SecurityAlert> ?? new List<SecurityAlert>();
+}
+
+<div class="iam-dashboard-container">
+   
+        <!-- Back Navigation -->
+    @using (Html.BeginForm("AdminDashboard", "Dashboard", FormMethod.Get))
+    {
+        <button type="submit" class="back-to-dashboard-btn">
+            ← Back to Main Dashboard
+        </button>
+    }
+    <div style="background: #fff3cd; padding: 1rem; margin: 1rem 0; border-radius: 0.5rem;">
+        <h4>🧪 Debug Test</h4>
+        @using (Html.BeginForm("TestButton", "Admin", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-warning">Test Admin Auth</button>
+        }
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div class="message-container">
+        <!-- ... existing message container code ... -->
+    </div>
+    <!-- Success/Error Messages -->
+    <div class="message-container">
+        @if (ViewBag.SuccessMessage != null)
+        {
+            <div class="success-message">
+                <span>✅</span>
+                <span>@ViewBag.SuccessMessage</span>
+            </div>
+        }
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="error-message">
+                <span>❌</span>
+                <span>@ViewBag.ErrorMessage</span>
+            </div>
+        }
+    </div>
+
+    <!-- Page Header -->
+    <div class="iam-page-header">
+        <h1 class="iam-page-title">🛡️ IAM Admin Dashboard</h1>
+        <p class="iam-page-subtitle">Identity & Access Management • Real-time Security Control</p>
+    </div>
+
+    <!-- Dashboard Statistics Cards -->
+    <div class="iam-stats-grid">
+        <div class="iam-stat-card primary">
+            <div class="iam-stat-icon">👥</div>
+            <div class="iam-stat-content">
+                <h3>Total Users</h3>
+                <p class="iam-stat-number">@(dashboardStats?.TotalUsers ?? 0)</p>
+            </div>
+        </div>
+
+        <div class="iam-stat-card success">
+            <div class="iam-stat-icon">✅</div>
+            <div class="iam-stat-content">
+                <h3>Active Users</h3>
+                <p class="iam-stat-number">@(dashboardStats?.ActiveUsers ?? 0)</p>
+            </div>
+        </div>
+
+        <div class="iam-stat-card warning">
+            <div class="iam-stat-icon">🔒</div>
+            <div class="iam-stat-content">
+                <h3>Locked Users</h3>
+                <p class="iam-stat-number">@(dashboardStats?.LockedUsers ?? 0)</p>
+            </div>
+        </div>
+
+        <div class="iam-stat-card danger">
+            <div class="iam-stat-icon">🚨</div>
+            <div class="iam-stat-content">
+                <h3>Security Alerts</h3>
+                <p class="iam-stat-number">@securityAlerts.Count</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="iam-content-grid">
+        <!-- Left Column: User Management -->
+        <div class="iam-section">
+            @await Html.PartialAsync("UserManagement", users)
+        </div>
+
+        <!-- Right Column: Security & Roles -->
+        <div class="iam-section">
+            @await Html.PartialAsync("SecurityAlerts", securityAlerts)
+            @await Html.PartialAsync("RoleManagement", roles)
+        </div>
+    </div>
+
+    <!-- System Actions Panel -->
+    <div class="iam-system-actions">
+        <h3>🔧 System Maintenance & Controls</h3>
+        <div class="iam-action-buttons">
+            @using (Html.BeginForm("CleanupSessions", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="iam-btn iam-btn-warning">🧹 Cleanup Expired Sessions</button>
+            }
+
+            @using (Html.BeginForm("CleanupLocks", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="iam-btn iam-btn-warning">🔓 Cleanup Expired Locks</button>
+            }
+
+            @using (Html.BeginForm("TestBackendConnection", "Admin", FormMethod.Get))
+            {
+                <button type="submit" class="iam-btn iam-btn-info">🔗 Test Backend Connection</button>
+            }
+        </div>
+    </div>
+
+    <!-- User Details Section (Pure MVC) -->
+    @if (ViewBag.SelectedUserDetails != null)
+    {
+        var userDetail = ViewBag.SelectedUserDetails as UserDetailResponse;
+
+        <div class="iam-section user-details-section">
+            <div class="component-header">
+                <h3>👤 User Details: @userDetail.FullName</h3>
+                @using (Html.BeginForm("Dashboard", "Admin", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-small btn-secondary">✖ Close</button>
+                }
+            </div>
+            <div class="component-content">
+                <div class="user-detail-grid">
+                    <div>
+                        <h4>Basic Information</h4>
+                        <div class="detail-card">
+                            <p><strong>User ID:</strong> @userDetail.UserId</p>
+                            <p><strong>Email:</strong> @userDetail.Email</p>
+                            <p><strong>Phone:</strong> @userDetail.Phone</p>
+                            <p>
+                                <strong>Status:</strong>
+                                @if (userDetail.IsAccountLocked)
+                                {
+                                    <span class="status-badge status-locked">🔒 Locked</span>
+                                }
+                                else if (userDetail.IsActive)
+                                {
+                                    <span class="status-badge status-active">✅ Active</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive">⏸️ Inactive</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>Account Information</h4>
+                        <div class="detail-card">
+                            <p><strong>Created:</strong> @userDetail.CreatedAt.ToString("MMM dd, yyyy")</p>
+                            <p><strong>Last Login:</strong> @(userDetail.LastLoginAt?.ToString("MMM dd, yyyy HH:mm") ?? "Never")</p>
+                            <p><strong>Tenure:</strong> @userDetail.TenureDays days</p>
+                            <p><strong>Performance:</strong> @userDetail.PerformanceScore.ToString("F1")</p>
+                        </div>
+                    </div>
+                </div>
+
+                @if (userDetail.Roles.Any())
+                {
+                    <div class="user-roles-section">
+                        <h4>User Roles</h4>
+                        <div class="roles-display">
+                            @foreach (var role in userDetail.Roles)
+                            {
+                                <span class="role-tag">@role.RoleName (Level @role.Level)</span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Role Management Section (Pure MVC) -->
+    @if (ViewBag.RoleManagementUser != null)
+    {
+        var roleUser = ViewBag.RoleManagementUser as UserDetailResponse;
+        var availableRoles = ViewBag.AllAvailableRoles as List<RoleItem> ?? new List<RoleItem>();
+
+        <div class="iam-section role-management-section">
+            <div class="component-header">
+                <h3>🏷️ Role Management: @roleUser.FullName</h3>
+                <!-- ✅ FIXED: Use explicit form action instead of Html.BeginForm -->
+                <form method="post" action="/Admin/Dashboard">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-small btn-secondary">✖ Close</button>
+                </form>
+            </div>
+            <div class="component-content">
+                <div class="role-management-grid">
+                    <div>
+                        <h4>Current Roles (@roleUser.Roles.Count)</h4>
+                        @if (roleUser.Roles.Any())
+                        {
+                            @foreach (var userRole in roleUser.Roles)
+                            {
+                                <div class="role-item current-role">
+                                    <div>
+                                        <strong>@userRole.RoleName</strong>
+                                        <br><small>@userRole.Description (Level @userRole.Level)</small>
+                                    </div>
+                                    <!-- ✅ ALREADY FIXED: Explicit form action (this was correct) -->
+                                    <form method="post" action="/Admin/RemoveRoleFromUser">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@roleUser.UserId" />
+                                        <input type="hidden" name="roleId" value="@userRole.RoleId" />
+                                        <button type="submit" class="btn-small btn-danger">❌ Remove</button>
+                                    </form>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="no-roles-message">No roles assigned</p>
+                        }
+                    </div>
+
+                    <div>
+                        <h4>Available Roles</h4>
+                        @if (availableRoles.Any())
+                        {
+                            @foreach (var availableRole in availableRoles.Where(r => !roleUser.Roles.Any(ur => ur.RoleId == r.RoleId)))
+                            {
+                                <div class="role-item available-role">
+                                    <div>
+                                        <strong>@availableRole.RoleName</strong>
+                                        <br><small>@availableRole.Description (Level @availableRole.Level)</small>
+                                    </div>
+                                    <!-- ✅ ALREADY FIXED: Explicit form action (this was correct) -->
+                                    <form method="post" action="/Admin/AssignRoleToUser">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@roleUser.UserId" />
+                                        <input type="hidden" name="roleId" value="@availableRole.RoleId" />
+                                        <button type="submit" class="btn-small btn-success">✅ Assign</button>
+                                    </form>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="no-roles-message">No additional roles available</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <!-- ✅ ADD THIS: End Impersonation Button (when impersonating) -->
+    @if (ViewBag.IsImpersonating == true)
+    {
+        <div class="impersonation-banner" style="background: #fef3c7; border: 1px solid #f59e0b; padding: 1rem; margin: 1rem 0; border-radius: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span>⚠️ <strong>Impersonating User:</strong> @ViewBag.ImpersonatedUserName</span>
+                <form method="post" action="/Admin/EndImpersonation" style="display: inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-warning">🚪 End Impersonation</button>
+                </form>
+            </div>
+        </div>
+
+
+    }
+
+    @if (ViewBag.UsersInRole != null)
+    {
+        var usersInRole = ViewBag.UsersInRole as List<dynamic>;
+        var roleName = ViewBag.RoleName as string;
+
+        <div class="iam-section users-in-role-section">
+            <div class="component-header">
+                <h3>👥 Users in Role: @roleName</h3>
+                <!-- ✅ FIXED: Use explicit form action instead of Html.BeginForm -->
+                <form method="get" action="/Admin/Dashboard">
+                    <button type="submit" class="btn-small btn-secondary">✖ Close</button>
+                </form>
+            </div>
+            <div class="component-content">
+                @if (usersInRole != null && usersInRole.Any())
+                {
+                    <div class="users-list">
+                        @foreach (var user in usersInRole)
+                        {
+                            <div class="user-item">
+                                <strong>@user.FullName</strong>
+                                <small>(@user.Email)</small>
+                            </div>
+                        }
+                    </div>
+                    <p class="users-summary">Total: @ViewBag.UserCount users</p>
+                }
+                else
+                {
+                    <p class="no-users-message">No users found in this role.</p>
+                }
+            </div>
+        </div>
+    }
+
+
+</div>

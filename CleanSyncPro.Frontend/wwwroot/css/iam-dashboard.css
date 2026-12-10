@@ -1,0 +1,456 @@
+﻿/* ═══════════════════════════════════════════════════════════════
+   IAM DASHBOARD STYLES - COMPREHENSIVE STYLING
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+    --iam-primary: #1e40af;
+    --iam-primary-light: #3b82f6;
+    --iam-secondary: #7c3aed;
+    --iam-success: #059669;
+    --iam-warning: #d97706;
+    --iam-danger: #dc2626;
+    --iam-dark: #111827;
+    --iam-light: #f8fafc;
+    --iam-card-bg: rgba(255, 255, 255, 0.98);
+    --iam-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --iam-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --iam-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --iam-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --iam-gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+    --iam-gradient-card: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+    background: var(--iam-gradient-primary);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Back Button - Top Right */
+.back-to-dashboard-btn {
+    position: fixed;
+    top: 5rem;
+    right: 2rem;
+    z-index: 1000;
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: var(--iam-shadow-xl);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+    .back-to-dashboard-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 25px 50px -12px rgba(107, 114, 128, 0.4);
+        background: linear-gradient(135deg, #4b5563, #374151);
+    }
+
+.iam-dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem;
+    padding-top: 6rem;
+}
+
+/* Success/Error Messages */
+.message-container {
+    margin-bottom: 2rem;
+}
+
+.success-message {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #166534;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #bbf7d0;
+    font-weight: 600;
+    box-shadow: var(--iam-shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.error-message {
+    background: linear-gradient(135deg, #fecaca, #fca5a5);
+    color: #dc2626;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #fca5a5;
+    font-weight: 600;
+    box-shadow: var(--iam-shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Page Header */
+.iam-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: var(--iam-gradient-card);
+    border-radius: 1.5rem;
+    box-shadow: var(--iam-shadow-xl);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.iam-page-title {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--iam-primary), var(--iam-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    letter-spacing: -0.05em;
+}
+
+.iam-page-subtitle {
+    color: #64748b;
+    font-size: 1.25rem;
+    margin: 1rem 0 0 0;
+    font-weight: 500;
+}
+
+/* Statistics Grid */
+.iam-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.iam-stat-card {
+    background: var(--iam-gradient-card);
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--iam-shadow-xl);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+    .iam-stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--iam-primary), var(--iam-secondary));
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .iam-stat-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .iam-stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--iam-shadow-xl);
+    }
+
+    .iam-stat-card.primary::before {
+        background: linear-gradient(90deg, var(--iam-primary), var(--iam-primary-light));
+    }
+
+    .iam-stat-card.success::before {
+        background: linear-gradient(90deg, var(--iam-success), #10b981);
+    }
+
+    .iam-stat-card.warning::before {
+        background: linear-gradient(90deg, var(--iam-warning), #f59e0b);
+    }
+
+    .iam-stat-card.danger::before {
+        background: linear-gradient(90deg, var(--iam-danger), #ef4444);
+    }
+
+.iam-stat-icon {
+    font-size: 3rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(59, 130, 246, 0.1));
+}
+
+.iam-stat-content h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #64748b;
+    margin: 0 0 0.75rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.iam-stat-number {
+    font-size: 2.75rem;
+    font-weight: 900;
+    color: var(--iam-dark);
+    margin: 0;
+    letter-spacing: -0.05em;
+}
+
+/* Content Grid */
+.iam-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.iam-section {
+    background: var(--iam-gradient-card);
+    border-radius: 1.5rem;
+    box-shadow: var(--iam-shadow-xl);
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+    .iam-section:hover {
+        box-shadow: var(--iam-shadow-xl);
+        transform: translateY(-2px);
+    }
+
+/* System Actions */
+.iam-system-actions {
+    background: var(--iam-gradient-card);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: var(--iam-shadow-xl);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+    .iam-system-actions h3 {
+        color: var(--iam-dark);
+        margin: 0 0 2rem 0;
+        font-weight: 800;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+.iam-action-buttons {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.iam-btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    position: relative;
+    overflow: hidden;
+}
+
+    .iam-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .iam-btn:hover::before {
+        left: 100%;
+    }
+
+    .iam-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--iam-shadow-lg);
+    }
+
+.iam-btn-warning {
+    background: linear-gradient(135deg, var(--iam-warning), #f59e0b);
+    color: white;
+}
+
+    .iam-btn-warning:hover {
+        background: linear-gradient(135deg, #b45309, var(--iam-warning));
+    }
+
+.iam-btn-info {
+    background: linear-gradient(135deg, var(--iam-primary), var(--iam-primary-light));
+    color: white;
+}
+
+    .iam-btn-info:hover {
+        background: linear-gradient(135deg, #1e40af, var(--iam-primary));
+    }
+
+/* User Details Section */
+.user-details-section {
+    margin-bottom: 2rem;
+}
+
+.close-form {
+    display: inline;
+}
+
+.user-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.detail-card {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+    .detail-card p {
+        margin: 0.5rem 0;
+    }
+
+.user-roles-section {
+    margin-top: 1.5rem;
+}
+
+    .user-roles-section h4 {
+        margin-bottom: 1rem;
+    }
+
+.roles-display {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Role Management Section */
+.role-management-section {
+    margin-bottom: 2rem;
+}
+
+.role-management-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.role-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
+}
+
+.current-role {
+    background: #f0f9ff;
+    border-left: 4px solid #3b82f6;
+}
+
+.available-role {
+    background: #f8fafc;
+    border-left: 4px solid #059669;
+}
+
+.no-roles-message {
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .back-to-dashboard-btn {
+        top: 5rem;
+        right: 1rem;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.85rem;
+    }
+
+    .iam-dashboard-container {
+        padding: 1.5rem;
+        padding-top: 5rem;
+    }
+
+    .iam-content-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .iam-stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .iam-page-title {
+        font-size: 2.25rem;
+    }
+
+    .user-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-management-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .back-to-dashboard-btn {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        top: auto;
+    }
+
+    .iam-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .iam-action-buttons {
+        flex-direction: column;
+    }
+
+    .iam-page-title {
+        font-size: 2rem;
+    }
+
+    .user-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-management-grid {
+        grid-template-columns: 1fr;
+    }
+}

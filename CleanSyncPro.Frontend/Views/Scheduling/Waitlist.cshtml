@@ -1,0 +1,71 @@
+﻿@model List<CleanSyncPro.Frontend.ViewModels.IntelligentBooking.WaitlistEntryViewModel>
+
+@{
+    ViewData["Title"] = "Waitlist Management";
+}
+
+<h3 class="mb-4">Waitlist Entries</h3>
+
+<div class="mb-3">
+    <a href="@Url.Action("AdminDashboard", "Dashboard")" class="btn btn-outline-primary mb-3">
+        Back to Dashboard
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Requested Date</th>
+                <th>Priority</th>
+                <th>Added On</th>
+                <th>Status</th>
+                <th>Action</th> <!-- ✅ New column for promote -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var entry in Model)
+            {
+                <tr>
+                    <td>@entry.CustomerName</td>
+                    <td>@entry.ServiceType</td>
+                    <td>@entry.RequestedDate.ToString("g")</td>
+                    <td>@entry.PriorityLevel</td>
+                    <td>@entry.AddedTime.ToString("g")</td>
+                    <td>@entry.Status</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(entry.Status) && entry.Status.ToLower() == "waiting")
+                        {
+                            <form asp-action="Promote" asp-controller="Scheduling" method="post" class="mb-0">
+                                <input type="hidden" name="id" value="@entry.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Assign Worker
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">No waitlist entries available.</div>
+}

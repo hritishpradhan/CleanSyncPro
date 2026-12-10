@@ -1,0 +1,84 @@
+@model IEnumerable<CleanSyncPro.Frontend.ViewModels.WorkerManagement.WorkerViewModel>
+
+
+@{
+    ViewData["Title"] = "Workers";
+}
+
+<style>
+    .worker-container {
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 25px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .worker-header {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #0056b3;
+    }
+
+    .worker-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .worker-table th, .worker-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .worker-table th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+
+        .worker-table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .worker-table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+</style>
+
+<div class="worker-container">
+    <h2 class="worker-header">Worker List</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="worker-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Tier</th>
+                    <th>Current Location</th>
+                    <th>EmergencyContact</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var worker in Model)
+                {
+                    <tr>
+                        <td>@worker.Name</td>
+                        <td>@worker.Email</td>
+                        <td>@worker.Phone</td>
+                        <td>@worker.Tier</td>
+                        <td>@worker.CurrentLocation</td>
+                        <td>@worker.EmergencyContact</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No worker data found.</p>
+    }
+</div>

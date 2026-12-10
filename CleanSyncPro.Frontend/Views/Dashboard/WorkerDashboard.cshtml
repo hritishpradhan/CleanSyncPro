@@ -1,0 +1,84 @@
+﻿@using Microsoft.AspNetCore.Identity
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Worker Dashboard";
+    var username = User.Identity.IsAuthenticated ? User.Identity.Name : "Worker";
+}
+
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">👷 Worker Dashboard</div>
+        <ul class="sidebar-menu">
+            <li><a href="/Security/SecurityCheck">🔒 Security Check</a></li>
+
+            <li><a href="@Url.Action("Worker", "WorkerDashboard")">👷 Worker</a></li>
+            <li><a href="@Url.Action("DocumentsVerification", "WorkerDashboard")">📤 Document Verification</a></li>
+            <li><a href="@Url.Action("CapacityPlanning", "WorkerDashboard")">📊 Worker Capacity</a></li>
+            <li><a href="@Url.Action("ViewCertificates", "Compliance", new { workerId = ViewBag.UserId })">🌟 Certification</a></li>
+            <li><a href="@Url.Action("WorkerAvailability", "WorkerDashboard")">📅 Worker Availability</a></li>
+          
+            <li><a href="@Url.Action("WorkerTier", "WorkerDashboard")">🏅 Tier Evaluator</a></li>
+           
+            <li><a href="@Url.Action("Equipment", "WorkerDashboard")">📤 Equipment</a></li>
+            
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="welcome-message">Hey! @username 👋</div>
+
+        <div class="content-section">
+            <h2>Dashboard Overview</h2>
+            <p>Select a module from the sidebar to get started.</p>
+        </div>
+    </main>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/WorkerDashboard.css" />
+
+    <style>
+        .main-content {
+            padding: 20px;
+            color: #000000;
+        }
+
+        .welcome-message {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .content-section {
+            margin-top: 20px;
+        }
+
+        .sidebar-menu li a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+            .sidebar-menu li a:hover {
+                background-color: #e0e0e0;
+                color: #000000;
+                border-radius: 6px;
+            }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/WorkerDashboard.js"></script>
+}

@@ -1,0 +1,592 @@
+﻿@{
+    ViewData["Title"] = "🔒 Security Check";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/security-dashboard.css" />
+
+<!-- Back Button -->
+<div class="back-navigation">
+    @{
+        var backAction = ViewBag.UserRole?.ToString().ToLower() switch
+        {
+            "admin" => "AdminDashboard",
+            "worker" => "WorkerDashboard",
+            "consumer" => "UserDashboard",
+            _ => "Index"
+        };
+        var backController = ViewBag.UserRole?.ToString().ToLower() switch
+        {
+            "worker" => "WorkerDashboard",
+            _ => "Dashboard"
+        };
+    }
+    @using (Html.BeginForm(backAction, backController, FormMethod.Get))
+    {
+        <button type="submit" class="back-btn">
+            ← Back to @ViewBag.UserRole Dashboard
+        </button>
+    }
+</div>
+
+<div class="security-container">
+    <!-- Success/Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            <strong>✅ Success:</strong> @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-error">
+            <strong>❌ Error:</strong> @TempData["ErrorMessage"]
+        </div>
+    }
+    @if (ViewBag.DataLoadError != null)
+    {
+        <div class="alert alert-warning">
+            <strong>⚠️ Warning:</strong> @ViewBag.DataLoadError
+        </div>
+    }
+
+    <!-- Header -->
+    <div class="security-header">
+        <h1>🔒 Security Check Center</h1>
+        <div class="user-context">
+            <p><strong>User:</strong> @ViewBag.UserName</p>
+            <p><strong>Role:</strong> @ViewBag.UserRole?.ToString().ToUpper()</p>
+            <p><strong>ID:</strong> @ViewBag.UserId</p>
+            @if (ViewBag.AccountStatus != null)
+            {
+                <p><strong>Status:</strong> 
+                    @if (ViewBag.AccountLocked == true)
+                    {
+                        <span class="status-locked">🔒 Account Locked</span>
+                    }
+                    else if (ViewBag.SecurityReview == true)
+                    {
+                        <span class="status-warning">⚠️ Under Security Review</span>
+                    }
+                    else
+                    {
+                        <span class="status-active">✅ Account Active</span>
+                    }
+                </p>
+            }
+        </div>
+        <p class="description">Comprehensive security management and monitoring for your account</p>
+    </div>
+
+    <div class="security-grid">
+        <!-- Password Management Card -->
+        <div class="security-card">
+            <div class="card-header">
+                <span class="card-icon">🔑</span>
+                <h3 class="card-title">Password Management</h3>
+            </div>
+            <div class="card-content">
+                <!-- ✅ FIXED FORM - Using explicit action instead of Html.BeginForm -->
+                <form method="post" action="/Security/ChangePassword" class="security-form">
+                    <div class="form-group">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" name="currentPassword" class="form-control" required placeholder="Enter your current password" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <input type="password" name="newPassword" class="form-control" required placeholder="Enter new password (min 6 characters)" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" name="confirmPassword" class="form-control" required placeholder="Confirm your new password" />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        🔄 Change Password
+                    </button>
+                </form>
+
+               
+              
+
+
+          
+            </div>
+        </div>
+    </div>
+
+    <!-- Password History Section -->
+    @if (ViewBag.PasswordHistory != null)
+    {
+        <div class="password-history-section mt-4 p-4" style="background-color: #f8f9fa; border-radius: 8px; border-left: 4px solid #6f42c1;">
+            <h5>🕒 Recent Password Changes</h5>
+
+            @{
+                var historyData = ViewBag.PasswordHistory;
+                var historyList = historyData.PasswordHistory as IEnumerable<dynamic> ?? new List<dynamic>();
+            }
+
+            @if (historyList.Any())
+            {
+                <div class="history-list">
+                    @foreach (var item in historyList.Take(5))
+                    {
+                        <div class="history-item" style="background: white; padding: 12px; margin: 8px 0; border-radius: 6px; border: 1px solid #dee2e6;">
+                            <span style="font-weight: bold;">📅 @(item.CreatedAt ?? item.Date ?? "Recent")</span>
+                            <span style="color: #28a745; float: right;">✅ Changed</span>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p style="text-align: center; color: #6c757d; padding: 20px;">
+                    No password history available
+                </p>
+            }
+        </div>
+    }
+
+
+
+        <!-- Account Status Card - Real Data -->
+        <div class="security-card">
+            <div class="card-header">
+                <span class="card-icon">👤</span>
+                <h3 class="card-title">Account Status</h3>
+            </div>
+
+            <div class="card-content">
+                @if (ViewBag.AccountStatus != null)
+                {
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">Account ID</span>
+                            <span class="status-value">@ViewBag.UserId</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Account Status</span>
+                            <span class="status-value">
+                                @if (ViewBag.AccountLocked == true)
+                                {
+                                    <span class="status-locked">🔒 Locked</span>
+                                }
+                                else
+                                {
+                                    <span class="status-active">✅ Active</span>
+                                }
+                            </span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Security Review</span>
+                            <span class="status-value">
+                                @if (ViewBag.SecurityReview == true)
+                                {
+                                    <span class="status-warning">⚠️ Under Review</span>
+                                }
+                                else
+                                {
+                                    <span class="status-success">✅ Clear</span>
+                                }
+                            </span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Unresolved Alerts</span>
+                            <span class="status-value">
+                                @{
+                                    int alertCount = ViewBag.UnresolvedAlerts ?? 0;
+                                }
+                                @if (alertCount > 0)
+                                {
+                                    <span class="status-danger">🚨 @alertCount</span>
+                                }
+                                else
+                                {
+                                    <span class="status-success">✅ 0</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <p class="info-message">Loading account status from backend...</p>
+                }
+            </div>
+        </div>
+
+        <!-- Session Management Card - Real Data -->
+        <div class="security-card">
+            <div class="card-header">
+                <span class="card-icon">📱</span>
+                <h3 class="card-title">Active Sessions</h3>
+            </div>
+
+            <div class="card-content">
+                @if (ViewBag.ActiveSessions != null)
+                {
+                    <div class="session-list">
+                        @{
+                            var sessions = ViewBag.ActiveSessions as dynamic;
+                            if (sessions?.Sessions != null)
+                            {
+                                var sessionList = sessions.Sessions as System.Collections.IEnumerable;
+                                foreach (var session in sessionList ?? new List<object>())
+                                {
+                                    dynamic sessionItem = session;
+                                    <div class="session-item">
+                                        <div class="session-info">
+                                            <strong>Session @sessionItem.SessionId</strong>
+                                            <p>🖥️ @(sessionItem.IpAddress ?? "Unknown IP")</p>
+                                            <p>🌍 @(sessionItem.Location ?? "Unknown Location")</p>
+                                            <p>⏰ Last Active: @(sessionItem.LastActivity?.ToString("MMM dd, HH:mm") ?? "Unknown")</p>
+                                        </div>
+                                        <div class="session-actions">
+                                            @if (sessionItem.IsActive == true)
+                                            {
+                                                <span class="session-status session-active">🟢 Active</span>
+                                            <form method="post" action="/Security/RevokeSession">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="sessionId" value="@sessionItem.SessionId" />
+                                                <button type="submit" class="btn-danger">Revoke</button>
+                                            </form>
+                                            }
+                                            else
+                                            {
+                                                <span class="session-status session-inactive">⚫ Inactive</span>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                                
+                                <p class="session-summary">📊 Total Sessions: @(sessions.Count ?? 0)</p>
+                            }
+                            else
+                            {
+                                <p class="info-message">No active sessions found</p>
+                            }
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="info-message">Loading session information from backend...</p>
+                }
+
+                <div class="session-actions">
+                <form method="post" action="/Security/LogoutAllDevices">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-warning btn-full">
+                        🚪 Logout All Devices
+                    </button>
+                </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Alerts Card - Real Data -->
+        <div class="security-card">
+            <div class="card-header">
+                <span class="card-icon">🚨</span>
+                <h3 class="card-title">Security Alerts</h3>
+            </div>
+
+            <div class="card-content">
+                @if (ViewBag.SecurityAlerts != null)
+                {
+                    var alertsList = ViewBag.SecurityAlerts as System.Collections.IEnumerable;
+                    var alertsArray = alertsList?.Cast<object>().ToArray() ?? new object[0];
+
+                    @if (alertsArray.Length > 0)
+                    {
+                        <div class="alerts-list">
+                            @foreach (var alert in alertsArray.Take(5))
+                            {
+                                dynamic alertItem = alert;
+                                <div class="alert-item @(alertItem.IsResolved == true ? "resolved" : "active")">
+                                    <div class="alert-header">
+                                        <span class="alert-type">@(alertItem.AlertType ?? "Security Alert")</span>
+                                        <span class="alert-time">@(alertItem.AlertTime?.ToString("MMM dd, HH:mm") ?? "Unknown")</span>
+                                    </div>
+                                    <div class="alert-description">
+                                        @(alertItem.Description ?? "Security event detected")
+                                    </div>
+                                    <div class="alert-details">
+                                        <small>IP: @(alertItem.IpAddress ?? "Unknown") | Location: @(alertItem.Location ?? "Unknown")</small>
+                                    </div>
+                                    @if (alertItem.IsResolved != true)
+                                    {
+                                        <div class="alert-status">
+                                            <span class="status-danger">🔴 Unresolved</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert-status">
+                                            <span class="status-success">✅ Resolved</span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                        
+                        @if (alertsArray.Length > 5)
+                        {
+                            <p class="alert-summary">📊 Showing 5 of @alertsArray.Length alerts</p>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert-status alert-success">
+                            🛡️ No security threats detected
+                        </div>
+                        <p>Your account security is optimal. All systems are monitoring normally.</p>
+                    }
+                }
+                else
+                {
+                    <p class="info-message">Loading security alerts from backend...</p>
+                }
+            </div>
+        </div>
+    <!-- Device Management Card - Real Data -->
+    <div class="security-card">
+        <div class="card-header">
+            <span class="card-icon">📲</span>
+            <h3 class="card-title">Trusted Devices</h3>
+        </div>
+        <div class="card-content">
+            @if (ViewBag.MyDevices != null)
+            {
+                <div class="devices-list">
+                    @{
+                        var devices = ViewBag.MyDevices as dynamic;
+                        if (devices?.Devices != null)
+                        {
+                            var deviceList = devices.Devices as System.Collections.IEnumerable;
+                            var deviceArray = deviceList?.Cast<object>().ToArray() ?? new object[0];
+
+                            if (deviceArray.Length > 0)
+                            {
+                                foreach (var device in deviceArray)
+                                {
+                                    dynamic deviceItem = device;
+                                    <div class="device-item" style="background: white; padding: 15px; margin: 10px 0; border-radius: 8px; border: 1px solid #dee2e6;">
+                                        <div class="device-info">
+                                            <strong>📱 Trusted Device</strong>
+                                            <p>🖥️ <strong>IP Address:</strong> @(deviceItem.IpAddress ?? deviceItem.ipAddress ?? "Unknown")</p>
+                                            <p>🔑 <strong>Device ID:</strong> @((deviceItem.Fingerprint ?? deviceItem.fingerprint ?? "Unknown").ToString().Substring(0, Math.Min(20, (deviceItem.Fingerprint ?? deviceItem.fingerprint ?? "").ToString().Length)))...</p>
+                                            <p>✅ <span style="color: #28a745; font-weight: bold;">Registered & Trusted</span></p>
+                                        </div>
+                                    </div>
+                                }
+                                <p class="device-summary" style="margin-top: 15px;">📊 Total Trusted Devices: @deviceArray.Length</p>
+                            }
+                            
+                        }
+                        
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="info-message">Loading device information from backend...</p>
+            }
+
+            <div class="device-actions">
+                @using (Html.BeginForm("RegisterCurrentDevice", "Security", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-secondary btn-full">
+                        📲 Register Current Device
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+
+
+
+                <!-- Two-Factor Authentication Card -->
+                <div class="security-card">
+                    <div class="card-header">
+                        <span class="card-icon">🔐</span>
+                        <h3 class="card-title">Two-Factor Authentication</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Manage your authenticator app and backup codes for enhanced security.
+                        </p>
+                        <div class="totp-actions">
+                            @using (Html.BeginForm("RotateTotpSecret", "Security", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-primary">
+                                    🔄 Rotate TOTP Secret
+                                </button>
+                            }
+                            <!-- ✅ BACKUP CODE GENERATION BUTTON -->
+                            <form method="post" action="/Security/RotateBackupCodes">
+                                <button type="submit" class="btn btn-secondary">
+                                    🎫 Generate New Backup Codes
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- New TOTP Setup Display (Pure MVC) -->
+                        @if (TempData["TotpManualCode"] != null)
+                        {
+                            <div class="new-totp-setup">
+                                <h4>🆕 New TOTP Secret Generated</h4>
+                                <div class="manual-code">
+                                    <strong>Manual Entry Code for Authenticator App:</strong>
+                                    <div class="manual-entry-code">@TempData["TotpManualCode"]</div>
+                                    <p class="totp-instructions">
+                                        📱 Open your authenticator app (Google Authenticator, Authy, etc.) and manually enter this code.
+                                    </p>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- ✅ PURE MVC BACKUP CODES DISPLAY - NO JAVASCRIPT -->
+                        @if (TempData["NewBackupCodes"] != null)
+                        {
+                            <div class="backup-codes-display mt-4 p-4" style="background-color: #f8f9fa; border-radius: 8px; border-left: 4px solid #28a745;">
+                                <h4 class="text-success mb-3">🎫 Your New Backup Codes</h4>
+                                <p class="text-warning mb-3">
+                                    <strong>⚠️ Important:</strong> Save these codes immediately! Copy each code manually and store securely.
+                                </p>
+
+                                <div class="backup-codes-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 15px 0;">
+                                    @{
+                                        var backupCodesString = TempData["NewBackupCodes"]?.ToString();
+                                        if (!string.IsNullOrEmpty(backupCodesString))
+                                        {
+                                            var codes = backupCodesString.Split(',');
+                                            foreach (var code in codes)
+                                            {
+                                                if (!string.IsNullOrEmpty(code.Trim()))
+                                                {
+                                                    <div class="backup-code-item" style="background: white; padding: 12px; border: 2px solid #dee2e6; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 16px; font-weight: bold; text-align: center; letter-spacing: 1px; user-select: all;">
+                                                        @code.Trim()
+                                                    </div>
+                                                }
+                                            }
+                                        }
+                                    }
+                                </div>
+
+                                <p class="text-muted mt-3">
+                                    💡 <strong>Tip:</strong> Click and drag to select codes for copying. These codes will not be shown again.
+                                </p>
+                            </div>
+                        }
+
+                       
+                    </div>
+                </div>
+    <!-- Emergency Features Card -->
+    <div class="security-card">
+        <div class="card-header">
+            <span class="card-icon">🆘</span>
+            <h3 class="card-title">Emergency Features</h3>
+        </div>
+
+        <div class="card-content">
+            <p class="card-description">
+                Emergency security features for critical situations.
+            </p>
+
+            @using (Html.BeginForm("EmergencyLockdown", "Security", FormMethod.Post, new { @class = "emergency-form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label class="form-label">Emergency Reason</label>
+                    <input type="text" name="reason" class="form-control" placeholder="Describe the security emergency..." />
+                </div>
+
+                <button type="submit" class="btn btn-danger btn-full">
+                    🆘 Emergency Lockdown
+                </button>
+            }
+        </div>
+    </div>
+
+    <!-- System Diagnostics Card -->
+    <div class="security-card">
+        <div class="card-header">
+            <span class="card-icon">🔧</span>
+            <h3 class="card-title">System Diagnostics</h3>
+        </div>
+
+        <div class="card-content">
+            <p class="card-description">
+                Test system connectivity and perform security diagnostics.
+            </p>
+
+            @using (Html.BeginForm("TestConnectivity", "Security", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-info btn-full">
+                    🔗 Test System Connectivity
+                </button>
+            }
+
+            <div class="diagnostic-info">
+                <h4>Current System Status:</h4>
+                <ul class="status-list">
+                    <li>✅ Authentication System: Online</li>
+                    <li>✅ Session Management: Active</li>
+                    <li>✅ Security Monitoring: Operational</li>
+                    <li>✅ Data Protection: Enabled</li>
+                    @if (ViewBag.SessionCount != null)
+                    {
+                        <li>📊 Active Sessions: @ViewBag.SessionCount</li>
+                    }
+                    @if (ViewBag.UnresolvedAlerts != null)
+                    {
+                        <li>🚨 Unresolved Alerts: @ViewBag.UnresolvedAlerts</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>            
+
+    <!-- Role-Specific Features -->
+    @if (ViewBag.IsAdmin == true)
+    {
+        <div class="admin-section">
+            <h2 class="section-title">🛡️ Admin Security Features</h2>
+            <div class="admin-cards">
+                <div class="security-card">
+                    <div class="card-header">
+                        <span class="card-icon">👥</span>
+                        <h3 class="card-title">System Security Analytics</h3>
+                    </div>
+                    <div class="card-content">
+                        @if (ViewBag.SecurityAnalytics != null)
+                        {
+                            <div class="analytics-display">
+                                <p>Advanced security analytics loaded from backend API</p>
+                                <div class="analytics-summary">
+                                    <p><strong>Analytics Status:</strong> ✅ Data Available</p>
+                                    <p><strong>Last Updated:</strong> Just now</p>
+                                </div>
+                            </div>
+                        }
+                      
+                        
+                        @using (Html.BeginForm("Dashboard", "Admin", FormMethod.Get))
+                        {
+                            <button type="submit" class="btn btn-primary">
+                                🔗 Go to IAM Dashboard
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

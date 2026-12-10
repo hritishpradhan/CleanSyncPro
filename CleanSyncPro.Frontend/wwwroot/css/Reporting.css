@@ -1,0 +1,15 @@
+.reporting-container {
+    padding: 2rem;
+}
+
+.report-table th {
+    background-color: #343a40;
+    color: #fff;
+}
+
+.report-card {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: #fff;
+}

@@ -1,0 +1,35 @@
+﻿@model CleanSyncPro.Frontend.ViewModels.WorkerManagement.VerificationStatusViewModel
+
+@{
+    ViewData["Title"] = "VerificationStatus";
+}
+
+<h2>Verification Dashboard</h2>
+
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>OCR Document:</label>
+        <input type="file" name="OcrDocument" class="form-control" />
+        <p><strong>OCR Result:</strong> @Model.OcrResult</p>
+    </div>
+
+    <div class="form-group">
+        <label>Digital Signature Document:</label>
+        <input type="file" name="SignatureDocument" class="form-control" />
+        <p><strong>Signature Status:</strong> @Model.SignatureStatus</p>
+    </div>
+
+    <div class="form-group">
+        <label>Classification Document:</label>
+        <input type="file" name="ClassificationDocument" class="form-control" />
+        <p><strong>Classification Result:</strong> @Model.ClassificationResult</p>
+    </div>
+
+    <div class="form-group">
+        <label>Metadata (JSON or text):</label>
+        <textarea name="Metadata" class="form-control" rows="4">@Model.Metadata</textarea>
+        <p><strong>Metadata Status:</strong> @Model.MetadataStatus</p>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit for Verification</button>
+</form>

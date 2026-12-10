@@ -1,0 +1,11 @@
+.system-health-container {
+    padding: 2rem;
+    background-color: #f4f6f9;
+}
+
+.system-card {
+    border: 1px solid #e0e0e0;
+    padding: 1rem;
+    background-color: #fff;
+    border-radius: 10px;
+}

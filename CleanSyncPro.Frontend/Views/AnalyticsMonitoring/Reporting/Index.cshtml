@@ -1,0 +1,157 @@
+﻿@{
+    ViewData["Title"] = "Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/css/AdminDashboard.css" asp-append-version="true" />
+<style>
+    .form-card {
+        border-radius: 1rem;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-label {
+        font-weight: 500;
+    }
+
+    .report-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+    }
+
+    .report-table td {
+        vertical-align: middle;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- Analytics & Reporting Navigation -->
+    <div class="button-container mb-4">
+        <div class="button-group">
+            <a href="@Url.Action("", "AdminDashboard")" class="btn btn-outline-success">Real-Time Analytics</a>
+            <a href="@Url.Action("Index", "Reporting", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-info">Reports</a>
+            <a href="@Url.Action("Index", "Prediction", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-warning">Predictive Insights</a>
+            <a href="@Url.Action("Index", "SystemHealth", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-danger">System Health & Planning</a>
+
+        </div>
+    </div>
+    <div class="card form-card mb-5 ">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0 "><i class="bi bi-funnel-fill me-2"></i>Generate Reports</h4>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-controller="Reporting" asp-action="Generate" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Report Name:</label>
+                    <input type="text" name="reportName" required class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">From Date:</label>
+                    <input type="date" name="fromDate" required class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">To Date:</label>
+                    <input type="date" name="toDate" required class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-gear-fill me-1"></i> Generate
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card form-card mb-5">
+        <div class="card-header bg-primary  text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 text-center"><i class="bi bi-bar-chart-fill me-2"></i>Successful Bookings Per Month</h4>
+            <button id="shareChartBtn" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-share"></i> Share
+            </button>
+        </div>
+        <div class="card-body">
+            <canvas id="bookingsChart" height="100"></canvas>
+            <div id="shareLink" class="mt-2 text-break"></div>
+        </div>
+    </div>
+
+    @if (ViewBag.Reports != null)
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-header  bg-primary text-white">
+                <h5 class="section-title"><i class="bi bi-file-earmark-text me-2"></i>Generated Reports (Latest 10)</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover table-striped report-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Report Name</th>
+                            <th>Generated On</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var report in ViewBag.Reports)
+                        {
+                            <tr>
+                                <td>@report.ReportName</td>
+                                <td>@report.GeneratedDate</td>
+                                <td>
+                                    <a href="@report.DownloadUrl" class="btn btn-success btn-sm">
+                                        <i class="bi bi-download"></i> Download
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <!-- Bootstrap Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const baseUrl = '@ViewBag.ApiBaseUrl';
+        fetch(`${baseUrl}/api/reporting/bookings-per-month`)
+            .then(r => r.json())
+            .then(data => {
+                const labels = data.map(x => x.month ?? x.Month);
+                const counts = data.map(x => x.count ?? x.Count);
+                new Chart(document.getElementById('bookingsChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Bookings',
+                            data: counts,
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            });
+
+        document.getElementById('shareChartBtn').addEventListener('click', () => {
+            fetch(`${baseUrl}/api/reporting/share-chart?chartName=bookings-per-month`, { method: 'POST' })
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('shareLink').textContent = data.url;
+                });
+        });
+    </script>
+}

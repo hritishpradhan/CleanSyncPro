@@ -1,0 +1,43 @@
+﻿/* myTips.css */
+
+.tips-section {
+    background-color: #1e2a3a;
+    padding: 2rem;
+    border-radius: 10px;
+    color: #fff;
+    max-width: 800px;
+    margin: auto;
+}
+
+    .tips-section h2 {
+        color: #00c8ff;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+.tips-summary {
+    background-color: #2c3e50;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    color: #fff;
+}
+
+#totalTips {
+    color: #00ff88;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.tips-history h4 {
+    margin-bottom: 1rem;
+    color: #00c8ff;
+}
+
+#tipsList .list-group-item {
+    background-color: #34495e;
+    color: #fff;
+    border: none;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+}

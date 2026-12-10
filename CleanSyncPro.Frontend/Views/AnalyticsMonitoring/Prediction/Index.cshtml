@@ -1,0 +1,135 @@
+﻿@model CleanSyncPro.Frontend.ViewModels.AnalyticsMonitoring.TopCustomerViewModel
+
+@{
+    ViewData["Title"] = "Predictions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/AdminDashboard.css" asp-append-version="true" />
+
+<style>
+    .prediction-wrapper {
+        background: linear-gradient(135deg, #f0f8ff, #e8f7ff);
+        border-radius: 1rem;
+        padding: 2rem;
+    }
+
+    .prediction-card {
+        border-radius: 1rem;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        transition: transform .2s;
+    }
+
+        .prediction-card:hover {
+            transform: translateY(-4px);
+        }
+
+    .card-header.gradient {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: #fff;
+    }
+
+    .chart-wrapper {
+        position: relative;
+        width: 100%;
+        height: 300px;
+    }
+
+    .section-heading {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0d6efd;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="prediction-wrapper">
+        <div class="button-container mb-4 text-center">
+            <div class="button-group">
+                <a href="@Url.Action("", "AdminDashboard")" class="btn btn-outline-success">Real-Time Analytics</a>
+                <a href="@Url.Action("Index", "Reporting", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-info">Reports</a>
+                <a href="@Url.Action("Index", "Prediction", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-warning">Predictive Insights</a>
+                <a href="@Url.Action("Index", "SystemHealth", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-danger">System Health & Planning</a>
+
+            </div>
+        </div>
+
+        <h2 class="section-heading mb-4 text-center"><i class="bi bi-graph-up-arrow me-2"></i>Predictive Insights</h2>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-8 col-lg-8">
+                <div class="card prediction-card h-100 border-0">
+                    <div class="card-header gradient">
+                        <h5 class="mb-0"><i class="bi bi-bar-chart-line me-2"></i>Forecast &amp; Predictions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-wrapper">
+                            <canvas id="predictionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card prediction-card text-center h-100 border-0">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">🏆 Top Customer</h5>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div id="topCustomerCount" class="stat-value mb-2">
+                            @(Model != null && Model.BookingCount > 0 ? Model.BookingCount.ToString() : "")
+                        </div>
+                        <p id="topCustomerName" class="mb-1 fw-bold">
+                            @(Model != null && Model.BookingCount > 0 ? Model.FullName : "No bookings found")
+                        </p>
+
+                        <small id="topCustomerSubtext" class="text-muted">
+                            @(Model != null && Model.BookingCount > 0 ? "total bookings" : "")
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card prediction-card text-center h-100 border-0">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">🔮 Lifetime Value</h5>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div id="lifetimeValue" class="stat-value mb-2"></div>
+                        <small id="lifetimeSubtext" class="text-muted"></small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-4">
+                <div class="card prediction-card text-center h-100 border-0">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">⚠️ At-Risk Customer</h5>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <p id="churnCustomerName" class="mb-1 fw-bold"></p>
+                        <div id="churnCustomerDays" class="stat-value mb-2"></div>
+                        <small id="churnCustomerSubtext" class="text-muted"></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+        window.apiBaseUrl = '@ViewBag.ApiBaseUrl';
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="~/js/Prediction.js"></script>
+}
