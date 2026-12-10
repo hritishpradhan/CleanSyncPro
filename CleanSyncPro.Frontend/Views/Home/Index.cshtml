@@ -1,0 +1,149 @@
+﻿@{
+    ViewData["Title"] = "Welcome to CleanSyncPro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/landing.css" />
+    <style>
+        section {
+            padding: 80px 20px;
+            min-height: 50vh;
+        }
+
+        .bg-light-section {
+            background-color: #f8f9fa;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 100px 20px;
+        }
+
+            .hero h1 {
+                font-size: 3rem;
+                margin-bottom: 20px;
+            }
+
+            .hero p {
+                font-size: 1.25rem;
+                color: #666;
+            }
+
+            .hero .btn {
+                margin-top: 20px;
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+
+        ul.no-bullets {
+            list-style: none;
+            padding: 0;
+            font-size: 18px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+            .features .card {
+                max-width: 300px;
+                text-align: center;
+                border: 1px solid #eee;
+                border-radius: 8px;
+            }
+
+            .features h3 {
+                font-size: 1.25rem;
+                margin-bottom: 10px;
+            }
+
+            .features p {
+                font-size: .95rem;
+                color: #555;
+            }
+    </style>
+}
+
+<div class="hero text-center">
+    <h1>CleanSyncPro</h1>
+    <p>Smart Booking, Real-time Analytics &amp; Workforce Optimization</p>
+
+    <!-- button now routes to AuthController -->
+    <a href="@Url.Action("Login", "Auth")" class="btn btn-primary">
+        Login / Book Now
+    </a>
+</div>
+
+<section class="features">
+    <div class="card p-3 shadow-sm">
+        <h3>Smart Booking</h3>
+        <p>Real-time resource scheduling and surge pricing.</p>
+    </div>
+    <div class="card p-3 shadow-sm">
+        <h3>Analytics</h3>
+        <p>Live KPIs and customer insights in one dashboard.</p>
+    </div>
+    @* <div class="card p-3 shadow-sm">
+        <h3>Workforce Tools</h3>
+        <p>Live tracking, compliance scoring, and more.</p>
+    </div> *@
+</section>
+
+<section id="about" class="bg-light-section text-center">
+    <div class="container">
+        <h2>About Us</h2>
+        <p>
+            CleanSyncPro is an end-to-end cleaning-service management platform built with
+            C#, ASP.NET Core MVC, Razor Pages, EF Core, and SQL Server. It delivers smart booking,
+            dynamic pricing, real-time scheduling.
+        </p>
+    </div>
+</section>
+
+<section id="services" class="text-center">
+    <div class="container">
+        <h2>Our Services</h2>
+        <p>We offer the following cleaning services:</p>
+        <ul class="no-bullets">
+            <li>🏠 Home Cleaning</li>
+            <li>🍳 Kitchen Cleaning</li>
+            <li>🚽 Bathroom Cleaning</li>
+            <li>🚗 Car Cleaning</li>
+            <li>🪑 Office Cleaning</li>
+            <li>🪞 Window Cleaning</li>
+            <li>🛋️ Carpet &amp; Upholstery</li>
+            <li>🌳 Garden Cleaning</li>
+        </ul>
+    </div>
+</section>
+
+<section id="pricing" class="bg-light-section text-center">
+    <div class="container">
+        <h2>Pricing Plan</h2>
+        <p>Flexible pricing tailored to your needs. Contact us for a custom quote!</p>
+    </div>
+</section>
+
+<section id="faq" class="text-center">
+    <div class="container">
+        <h2>FAQ</h2>
+        <p><strong>Q:</strong> How do I book?<br /><strong>A:</strong> Click “Book Now” or “Login” to get started.</p>
+        <p><strong>Q:</strong> Are workers verified?<br /><strong>A:</strong> Yes, all workers undergo strict verification &amp; training.</p>
+    </div>
+</section>
+
+<section id="contact" class="bg-light-section text-center">
+    <div class="container">
+        <h2>Contact</h2>
+        <p>Email: contact@cleansyncpro.com | Phone: +1 (555) 123-4567</p>
+    </div>
+</section>

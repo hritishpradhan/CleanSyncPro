@@ -1,0 +1,27 @@
+﻿.hero {
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    color: white;
+    padding: 4rem 2rem;
+}
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+    }
+
+    .hero .btn {
+        background: white;
+        color: #0072ff;
+        padding: 0.75rem 1.5rem;
+        font-weight: bold;
+        border-radius: 4px;
+        text-decoration: none;
+    }
+
+.card h5, .card h6 {
+    font-weight: 600;
+}

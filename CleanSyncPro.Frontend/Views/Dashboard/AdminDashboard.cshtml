@@ -1,0 +1,836 @@
+﻿@model CleanSyncPro.Frontend.ViewModels.Dashboard.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/AdminDashboard.css" asp-append-version="true" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Security Check Access Button - Add this after existing IAM button -->
+<a href="/Security/SecurityCheck" class="security-access-btn">
+    <span>🔒</span>
+    <span>Security Check</span>
+</a>
+
+<style>
+    .security-access-btn {
+        position: fixed;
+        top: 5rem;
+        right: 18rem; /* Position after IAM button */
+        z-index: 999;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 1rem;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+        box-shadow: var(--shadow-xl);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+        .security-access-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+
+    .security-icon {
+        font-size: 1.2rem;
+        animation: pulse 2s infinite;
+    }
+
+    <!-- Modern Professional Styling -->
+    <style >
+    :root {
+        --primary: #2563eb;
+        --primary-light: #3b82f6;
+        --secondary: #8b5cf6;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --dark: #1f2937;
+        --light: #f8fafc;
+        --card-bg: rgba(255, 255, 255, 0.98);
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-card: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+        background: var(--gradient-primary);
+        min-height: 100vh;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    /* Prominent IAM Button - Fixed Top Right */
+    .iam-access-btn {
+        position: fixed;
+        top: 5rem;
+        right: 2rem;
+        z-index: 1000;
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 1rem;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+        box-shadow: var(--shadow-xl);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+        .iam-access-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        }
+
+        .iam-access-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+    .iam-icon {
+        font-size: 1.2rem;
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.7;
+        }
+    }
+
+    /* Theme Toggle */
+    .theme-toggle-btn {
+        position: fixed;
+        top: 5rem;
+        right: 14rem;
+        background: var(--card-bg);
+        border: none;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        z-index: 999;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+</style>
+<style>
+
+    .card-header h5 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .kpi-icon {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(0, 0, 0, 0.05);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-body canvas {
+        width: 100% !important;
+        height: auto !important;
+    }
+</style>
+
+<div class="dashboard-container">
+    <!-- Prominent IAM Access Button -->
+    <a href="/Admin/Dashboard" class="iam-access-btn">
+        <span class="iam-icon">🛡️</span>
+        <span>IAM Panel</span>
+    </a>
+
+    <div class="dashboard-main">
+        <h2 class="mb-4 animate__animated animate__fadeInDown">Welcome!</h2>
+
+
+        <!-- Analytics & Reporting Navigation -->
+        <div class="button-container mb-4">
+            <div class="button-group">
+                <a href="@Url.Action("", "AdminDashboard")" class="btn btn-outline-success">Real-Time Analytics</a>
+                <a href="@Url.Action("Index", "Reporting", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-info">Reports</a>
+                <a href="@Url.Action("Index", "Prediction", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-warning">Predictive Insights</a>
+                <a href="@Url.Action("Index", "SystemHealth", new { area = "AnalyticsMonitoring" })" class="btn btn-outline-danger">System Health & Planning</a>
+
+            </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="dashboard-cards row text-center mb-5 g-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm animate__animated animate__fadeInUp">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Bookings</h5>
+                        <p class="card-text fs-4 fw-bold">@(Model?.TotalBookings ?? 0)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card-body">
+                        <h5 class="card-title">Active Sessions</h5>
+                        <p class="card-text fs-4 fw-bold">@(Model?.ActiveSessions ?? 0)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                    <div class="card-body">
+                        <h5 class="card-title">Anomalies Detected</h5>
+                        <p class="card-text fs-4 fw-bold">@(Model?.DetectedAnomalies ?? 0)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ⚙️ Operational Tools: Scheduling & Realtime -->
+        <div class="button-container mb-5">
+            <h4 class="mb-3">⚙️ Operational Tools</h4>
+            <div class="button-group">
+                <a href="@Url.Action("ViewSlots", "Scheduling")" class="btn btn-outline-primary">🧠 Smart Scheduling</a>
+                <a href="@Url.Action("Waitlist", "Scheduling")" class="btn btn-outline-warning">🕓 Manage Waitlist</a>
+
+            </div>
+        </div>
+
+        <!-- Booking Trend Chart -->
+        <div class="chart-box mb-5 animate__animated animate__fadeInUp">
+            <h4 class="mb-3">Booking Trend</h4>
+            <canvas id="bookingChart"></canvas>
+        </div>
+
+        <!-- Worker Demand Forecast Chart -->
+        <div class="chart-box mb-5 animate__animated animate__fadeInUp">
+            <h4 class="mb-3">Worker Demand Forecast</h4>
+            <canvas id="workerDemandChart"></canvas>
+        </div>
+
+        <!-- Second Row - Worker Job Acceptance Rate KPI -->
+        <div class="row g-4 mt-3">
+            <div class="col-md-6">
+                <div class="card dashboard-card shadow-sm bg-white border-0 h-100">
+                    <div class="card-body d-flex align-items-center">
+                        <div class="kpi-icon bg-info bg-opacity-10 text-info me-3">
+                            <i class="bi bi-check-circle-fill fs-3"></i>
+                        </div>
+                        <div>
+                            <div class="card-title">Worker Job Acceptance Rate</div>
+                            <div class="card-value" id="workerAcceptanceRate">Loading...</div>
+                            <small class="text-muted" id="acceptanceRatePeriod">Last 30 days</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Alerts Section -->
+            <div class="col-md-6">
+                <div class="card dashboard-card shadow-sm bg-white border-0 h-100">
+                    <div class="card-body">
+                        <h6 class="card-title mb-3">
+                            <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+                            Active KPI Alerts (Latest 5)
+                        </h6>
+                        <div id="kpiAlerts">
+                            @if (Model.KpiAlerts != null && Model.KpiAlerts.Any())
+                            {
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var alert in Model.KpiAlerts)
+                                    {
+                                        <li class="list-group-item">
+                                            <strong>@alert.KpiName</strong>
+                                            <span class="text-muted small">(@alert.TriggeredAt.ToString("g"))</span>
+                                            <br />
+                                            <span>@alert.Details</span>
+                                            <br />
+                                            <span class="badge
+                                                    @(alert.Severity == "Critical" ? "bg-danger" :
+                                                                                                                                          alert.Severity == "Warning" ? "bg-warning text-dark" : "bg-secondary")">
+                                        @alert.Severity
+                                    </span>
+                                </li>
+                                                                }
+                                </ul>
+                            }
+                            else
+                            {
+                                <div class="text-center text-muted">
+                                    <i class="bi bi-info-circle"></i> No active KPI alerts.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+
+<script>
+      // Global SignalR connection
+      let connection;
+
+      document.addEventListener("DOMContentLoaded", function () {
+          // Initialize existing chart
+          const ctx = document.getElementById('eventChart');
+          if (ctx) {
+              new Chart(ctx, {
+                  type: 'bar',
+                  data: {
+                      labels: ['Login', 'Logout', 'Errors', 'Payments'],
+                      datasets: [{
+                          label: 'Event Count',
+                          data: [50, 30, 8, 22],
+                          backgroundColor: ['#17a2b8', '#6c757d', '#dc3545', '#28a745']
+                      }]
+                  },
+                  options: {
+                      responsive: true,
+                      plugins: { legend: { display: false } }
+                  }
+              });
+          }
+
+          // Wait for SignalR to load, then initialize
+          if (typeof window.signalRReady !== 'undefined') {
+              window.signalRReady.then(function() {
+                  initializeSignalRConnection();
+              });
+          } else {
+              // Fallback: try to initialize after a short delay
+              setTimeout(function() {
+                  initializeSignalRConnection();
+              }, 1000);
+          }
+
+          // Load initial data
+          loadWorkerJobAcceptanceRate();
+          loadKpiAlerts();
+        loadWorkerDemandForecast();
+      });
+
+      // Function to load Worker Job Acceptance Rate
+      async function loadWorkerJobAcceptanceRate() {
+          try {
+              // Use the backend URL from configuration or default
+              const backendUrl = 'https://localhost:7287'; // Backend API URL
+              const response = await fetch(`${backendUrl}/api/Analytics/worker-job-acceptance-rate`);
+
+              if (response.ok) {
+                  const data = await response.json();
+                  console.log('Worker Job Acceptance Rate data:', data);
+                  updateWorkerAcceptanceRateDisplay(data);
+              } else {
+                  console.error('Failed to load worker job acceptance rate. Status:', response.status);
+                  // Show fallback data for testing
+                  const fallbackData = {
+                      acceptanceRate: 0,
+                      totalJobsOffered: 0,
+                      acceptedJobs: 0,
+                      period: 'No data available'
+                  };
+                  updateWorkerAcceptanceRateDisplay(fallbackData);
+              }
+          } catch (error) {
+              console.error('Error loading worker job acceptance rate:', error);
+              // Show fallback data for testing
+              const fallbackData = {
+                  acceptanceRate: 0,
+                  totalJobsOffered: 0,
+                  acceptedJobs: 0,
+                  period: 'Connection error'
+              };
+              updateWorkerAcceptanceRateDisplay(fallbackData);
+          }
+      }
+
+      // Function to update Worker Job Acceptance Rate display
+      function updateWorkerAcceptanceRateDisplay(data) {
+          const rateElement = document.getElementById('workerAcceptanceRate');
+          const periodElement = document.getElementById('acceptanceRatePeriod');
+
+          if (rateElement && periodElement) {
+              // Ensure data properties exist and have default values
+              // Support both camelCase and PascalCase property names
+              const acceptanceRate = data.acceptanceRate ?? data.AcceptanceRate ?? 0;
+              const acceptedJobs = data.acceptedJobs ?? data.AcceptedJobs ?? 0;
+              const totalJobsOffered = data.totalJobsOffered ?? data.TotalJobsOffered ?? 0;
+              const period = data.period ?? data.Period ?? 'No data';
+
+              rateElement.textContent = `${acceptanceRate}%`;
+              periodElement.textContent = `${period} (${acceptedJobs}/${totalJobsOffered} jobs)`;
+
+              // Apply color coding based on acceptance rate
+              rateElement.className = 'card-value';
+              if (acceptanceRate >= 80) {
+                  rateElement.classList.add('kpi-value-good');
+              } else if (acceptanceRate >= 70) {
+                  rateElement.classList.add('kpi-value-warning');
+              } else {
+                  rateElement.classList.add('kpi-value-critical');
+              }
+          } else {
+              console.error('Worker Acceptance Rate elements not found in DOM');
+          }
+      }
+
+     // Function to load Worker Demand Forecast
+    async function loadWorkerDemandForecast() {
+        try {
+            const backendUrl = 'https://localhost:7287'; // Backend API URL
+            const response = await fetch(`${backendUrl}/api/Analytics/worker-demand-forecast`);
+
+            if (response.ok) {
+                const forecast = await response.json();
+                renderWorkerDemandChart(forecast.labels || forecast.Labels, forecast.data || forecast.Data);
+            } else {
+                console.error('Failed to load worker demand forecast. Status:', response.status);
+            }
+        } catch (error) {
+            console.error('Error loading worker demand forecast:', error);
+        }
+    }
+
+    // Render Worker Demand Forecast chart
+    function renderWorkerDemandChart(labels, data) {
+        const ctx = document.getElementById('workerDemandChart');
+        if (!ctx) return;
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Expected Workers',
+                    data: data,
+                    borderColor: '#28a745',
+                    backgroundColor: 'rgba(40,167,69,0.2)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    }
+
+      // Function to load KPI Alerts
+      async function loadKpiAlerts() {
+          try {
+              // Use the backend URL from configuration or default
+              const backendUrl = 'https://localhost:7287'; // Backend API URL
+              const response = await fetch(`${backendUrl}/api/Analytics/kpi-alerts`);
+
+              if (response.ok) {
+                  const alerts = await response.json();
+                  console.log('KPI Alerts data:', alerts);
+                  // Show only the latest 5 alerts on the dashboard
+                  displayKpiAlerts(alerts.slice(0, 5));
+              } else {
+                  console.error('Failed to load KPI alerts. Status:', response.status);
+                  document.getElementById('kpiAlerts').innerHTML = '<div class="text-warning"><i class="bi bi-exclamation-triangle"></i> No alerts available (Backend connection issue)</div>';
+              }
+          } catch (error) {
+              console.error('Error loading KPI alerts:', error);
+              document.getElementById('kpiAlerts').innerHTML = '<div class="text-warning"><i class="bi bi-exclamation-triangle"></i> Unable to connect to backend</div>';
+          }
+      }
+
+      // Function to display KPI Alerts
+      function displayKpiAlerts(alerts) {
+          const alertsContainer = document.getElementById('kpiAlerts');
+
+          if (!alertsContainer) return;
+
+          if (alerts.length === 0) {
+              alertsContainer.innerHTML = '<div class="text-success text-center"><i class="bi bi-check-circle"></i> No active alerts</div>';
+              return;
+          }
+
+          let alertsHtml = '';
+          alerts.forEach(alert => {
+              // Normalize property names from backend (PascalCase) to camelCase
+              const severity = alert.severity || alert.Severity || 'info';
+              const kpiName = alert.kpiName || alert.KpiName || '';
+              const details = alert.details || alert.Details || '';
+              const triggeredAt = alert.triggeredAt || alert.TriggeredAt;
+
+              const alertClass = getAlertClass(severity);
+              const icon = getAlertIcon(severity);
+              const timeAgo = triggeredAt ? getTimeAgo(new Date(triggeredAt)) : '';
+
+              alertsHtml += `
+                  <div class="alert-item ${alertClass}">
+                      <div class="d-flex align-items-start">
+                          <i class="${icon} me-2 mt-1"></i>
+                          <div class="flex-grow-1">
+                              <div class="fw-semibold">${kpiName}</div>
+                              <div class="small text-muted mb-1">${details}</div>
+                              <div class="small text-muted">
+                                  <i class="bi bi-clock"></i> ${timeAgo}
+                                  <span class="badge bg-${getSeverityBadgeColor(severity)} ms-2">${severity}</span>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              `;
+          });
+
+          alertsContainer.innerHTML = alertsHtml;
+      }
+
+      // Helper function to get alert CSS class
+      function getAlertClass(severity) {
+          switch (severity.toLowerCase()) {
+              case 'critical': return 'alert-critical';
+              case 'warning': return 'alert-warning';
+              default: return 'alert-info';
+          }
+      }
+
+      // Helper function to get alert icon
+      function getAlertIcon(severity) {
+          switch (severity.toLowerCase()) {
+              case 'critical': return 'bi bi-exclamation-triangle-fill text-danger';
+              case 'warning': return 'bi bi-exclamation-triangle text-warning';
+              default: return 'bi bi-info-circle text-info';
+          }
+      }
+
+      // Helper function to get severity badge color
+      function getSeverityBadgeColor(severity) {
+          switch (severity.toLowerCase()) {
+              case 'critical': return 'danger';
+              case 'warning': return 'warning';
+              default: return 'info';
+          }
+      }
+
+      // Helper function to get time ago string
+      function getTimeAgo(date) {
+          const now = new Date();
+          const diffInSeconds = Math.floor((now - date) / 1000);
+
+          if (diffInSeconds < 60) return 'Just now';
+          if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+          if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+          return `${Math.floor(diffInSeconds / 86400)} days ago`;
+      }
+
+      // Initialize SignalR connection for real-time updates
+      function initializeSignalRConnection() {
+          // Check if SignalR is available
+          if (typeof signalR === 'undefined') {
+              console.warn('SignalR library not loaded. Real-time features will be disabled.');
+              showConnectionStatus('SignalR Not Available', 'warning');
+              return;
+          }
+
+          try {
+              const backendUrl = 'https://localhost:7287'; // Backend URL
+              connection = new signalR.HubConnectionBuilder()
+                  .withUrl(`${backendUrl}/analyticsHub`)
+                  .withAutomaticReconnect()
+                  .build();
+          } catch (error) {
+              console.error('Error creating SignalR connection:', error);
+              showConnectionStatus('Connection Error', 'danger');
+              return;
+          }
+
+          // Handle Worker Job Acceptance Rate real-time updates
+          connection.on("ReceiveWorkerJobAcceptanceRate", function (data) {
+              console.log("Received real-time Worker Job Acceptance Rate update:", data);
+              updateWorkerAcceptanceRateDisplay(data);
+              showRealTimeNotification("Worker Job Acceptance Rate updated in real-time", "info");
+          });
+
+          // Handle KPI Alert real-time updates
+          connection.on("ReceiveKpiAlert", function (alert) {
+              console.log("Received real-time KPI alert:", alert);
+              const severity = (alert.severity || alert.Severity || 'info');
+              const kpiName = alert.kpiName || alert.KpiName || '';
+              showRealTimeNotification(`New ${severity} Alert: ${kpiName}`, severity.toLowerCase());
+              // Refresh alerts to show the new one
+              loadKpiAlerts();
+          });
+
+          // Handle general KPI updates
+          connection.on("ReceiveKpiUpdate", function (update) {
+              console.log("Received KPI update:", update);
+              if (update.KpiName === "ActiveAlerts") {
+                  const data = Array.isArray(update.Data) ? update.Data.slice(0, 5) : [];
+                  displayKpiAlerts(data);
+              }
+          });
+
+          // Handle connection events
+          connection.onreconnecting((error) => {
+              console.log("SignalR reconnecting:", error);
+              showConnectionStatus("Reconnecting...", "warning");
+          });
+
+          connection.onreconnected((connectionId) => {
+              console.log("SignalR reconnected:", connectionId);
+              showConnectionStatus("Connected", "success");
+              // Reload data after reconnection
+              loadWorkerJobAcceptanceRate();
+              loadKpiAlerts();
+          });
+
+          connection.onclose((error) => {
+              console.log("SignalR connection closed:", error);
+              showConnectionStatus("Disconnected", "danger");
+          });
+
+          // Start the connection
+          connection.start()
+              .then(() => {
+                  console.log("SignalR connected successfully");
+                  showConnectionStatus("Connected", "success");
+              })
+              .catch((error) => {
+                  console.error("SignalR connection failed:", error);
+                  showConnectionStatus("Connection Failed", "danger");
+              });
+      }
+
+      // Show real-time notification
+      function showRealTimeNotification(message, type) {
+          const alertClass = type === 'critical' ? 'alert-danger' :
+                            type === 'warning' ? 'alert-warning' :
+                            type === 'info' ? 'alert-info' : 'alert-success';
+
+          const notification = document.createElement('div');
+          notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+          notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+          notification.innerHTML = `
+              <i class="bi bi-broadcast"></i> ${message}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          `;
+
+          document.body.appendChild(notification);
+
+          // Auto-remove after 5 seconds
+          setTimeout(() => {
+              if (notification.parentNode) {
+                  notification.remove();
+              }
+          }, 5000);
+      }
+
+      // Show connection status
+      function showConnectionStatus(status, type) {
+          let statusElement = document.getElementById('signalr-status');
+          if (!statusElement) {
+              statusElement = document.createElement('div');
+              statusElement.id = 'signalr-status';
+              statusElement.className = 'position-fixed';
+              statusElement.style.cssText = 'bottom: 20px; right: 20px; z-index: 9998;';
+              document.body.appendChild(statusElement);
+          }
+
+          const badgeClass = type === 'success' ? 'bg-success' :
+                            type === 'warning' ? 'bg-warning' :
+                            type === 'danger' ? 'bg-danger' : 'bg-info';
+
+          statusElement.innerHTML = `
+              <span class="badge ${badgeClass}">
+                  <i class="bi bi-wifi"></i> Real-time: ${status}
+              </span>
+          `;
+
+          // Hide success status after 3 seconds
+          if (type === 'success') {
+              setTimeout(() => {
+                  if (statusElement) {
+                      statusElement.style.display = 'none';
+                  }
+              }, 3000);
+          } else {
+              statusElement.style.display = 'block';
+          }
+      }
+
+</script>
+
+
+@* <canvas id="bookingChart"></canvas>
+
+<script>
+    const ctx = document.getElementById('bookingChart').getContext('2d');
+    const bookingLabels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.BookingTrendLabels));
+    const bookingData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.BookingTrendValues));
+
+    const bookingChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: bookingLabels,
+            datasets: [{
+                label: 'Bookings',
+                data: bookingData,
+                borderColor: 'rgba(54, 162, 235, 1)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                fill: true,
+                tension: 0.3,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    precision: 0
+                }
+            }
+        }
+    });
+</script> *@
+
+<script>
+        document.addEventListener('DOMContentLoaded', function () {
+        // Fetch data for the booking trend chart
+        // IMPORTANT: Use the correct port for your backend project. Check launchSettings.json.
+        fetch('https://localhost:7287/api/Analytics/booking-trend')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(chartData => {
+                const ctx = document.getElementById('bookingChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: chartData.Labels, // Use labels from the API
+                        datasets: [{
+                            label: 'Bookings',
+                            data: chartData.Data, // Use data from the API
+                            backgroundColor: 'rgba(40, 167, 69, 0.2)',
+                            borderColor: '#28a745',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: { font: { size: 14 }, color: '#2c3e50' }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                backgroundColor: '#2c3e50',
+                                titleFont: { size: 16 },
+                                bodyFont: { size: 14 },
+                                padding: 10,
+                                cornerRadius: 8
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                title: { display: true, text: 'Month', color: '#2c3e50', font: { size: 14 } }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                                title: { display: true, text: 'Number of Bookings', color: '#2c3e50', font: { size: 14 } }
+                            }
+                        }
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching booking trend data:', error);
+                // Optionally display an error message on the chart canvas
+                const ctx = document.getElementById('bookingChart').getContext('2d');
+                ctx.font = '16px Arial';
+                ctx.fillStyle = 'red';
+                ctx.textAlign = 'center';
+                ctx.fillText('Could not load chart data.', ctx.canvas.width / 2, ctx.canvas.height / 2);
+            });
+    });
+</script>
+
+
+@section Scripts {
+    <!-- Chart.js -->
+    <script src="~/lib/chart.js/chart.min.js"></script>
+    <!-- SignalR from CDN with local fallback -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"
+            integrity="sha512-X7RWHrfES50M5SAe9QXAOVs5VidmYhGd+bQs5F1JvZmr2LMrS1GvEJPmKxqBfT2JDZfPmGb0RdwIOJv4K0wr3w=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+            onerror="this.onerror=null;this.src='~/lib/signalr/signalr.min.js';"></script>
+    <!-- Additional fallback check -->
+    <script>
+        // Ensure SignalR is loaded before proceeding
+        window.signalRReady = new Promise(function(resolve) {
+            if (typeof signalR !== 'undefined') {
+                resolve();
+            } else {
+                // Load local version if CDN failed
+                var script = document.createElement('script');
+                script.src = '/lib/signalr/signalr.min.js';
+                script.onload = function() { resolve(); };
+                script.onerror = function() {
+                    console.error('Failed to load SignalR library');
+                    resolve(); // Resolve anyway to prevent hanging
+                };
+                document.head.appendChild(script);
+            }
+        });
+    </script>
+}

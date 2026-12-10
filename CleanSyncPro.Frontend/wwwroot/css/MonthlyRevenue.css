@@ -1,0 +1,17 @@
+﻿/* Monthly Revenue Styles */
+h2 {
+    color: #003366;
+    font-weight: bold;
+}
+
+.revenue-chart-box {
+    background-color: #f0f4ff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.total-revenue h4 {
+    color: #006600;
+    font-weight: 600;
+}

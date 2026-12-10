@@ -1,0 +1,106 @@
+﻿@{
+    ViewData["Title"] = "Worker Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="logo">Worker Dashboard</div>
+        <ul class="sidebar-menu">
+            <li><a href="/WorkerDashboard/AvailableWorks">Available Works</a></li>
+            <li><a href="/WorkerDashboard/Pricing">My Pricing Plan</a></li>
+            <li><a href="/WorkerDashboard/MonthlyPerformance">My Monthly Performance</a></li>
+            <li><a href="/WorkerDashboard/Reviews">Customer Reviews</a></li>
+            <li><a href="/WorkerDashboard/Availability">My Available Time</a></li>
+            <li><a href="/WorkerDashboard/Tips">My Tips</a></li>
+            <li><a href="/WorkerDashboard/JobHistory">My Job History</a></li>
+            <li><a href="/WorkerDashboard/Shifts">My Working Shifts</a></li>
+            <li><a href="/WorkerDashboard/Leaves">My Leaves</a></li>
+            <li><a href="/WorkerDashboard/DocumentUpload">Document Upload</a></li>
+            <li><a href="/WorkerDashboard/MonthlyRevenue">My Monthly Revenue</a></li>
+            <!-- Security Center Button -->
+            <li><a href="/Security/SecurityCheck" class="security-link">🔒 Security Check</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="welcome-message">Hey! @ViewBag.UserName 👋</div>
+
+        <div class="content-section">
+            <h2>Worker Dashboard</h2>
+            <p>Welcome to your worker dashboard. Select a module from the sidebar to get started.</p>
+
+            <div class="quick-actions">
+                <div class="action-card">
+                    <h3>📋 Available Work</h3>
+                    <p>Check new job assignments</p>
+                    <a href="/WorkerDashboard/AvailableWorks" class="btn">View Jobs</a>
+                </div>
+
+                <div class="action-card">
+                    <h3>⭐ Performance</h3>
+                    <p>View your monthly performance</p>
+                    <a href="/WorkerDashboard/MonthlyPerformance" class="btn">View Stats</a>
+                </div>
+
+                <div class="action-card">
+                    <h3>🔒 Security</h3>
+                    <p>Manage account security</p>
+                    <a href="/Security/SecurityCheck" class="btn btn-security">Security Check</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .main-content {
+        padding: 20px;
+        color: #000000;
+        flex: 1;
+    }
+
+    .welcome-message {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .content-section {
+        margin-top: 20px;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .action-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-top: 1rem;
+    }
+
+    .btn-security {
+        background: #28a745;
+    }
+
+    .security-link {
+        color: #28a745 !important;
+        font-weight: bold;
+    }
+</style>

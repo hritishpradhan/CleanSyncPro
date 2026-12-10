@@ -1,0 +1,1955 @@
+[
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "GetRoleDistribution",
+    "RelativePath": "api/admin/analytics/role-distribution",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "GetUsersInRole",
+    "RelativePath": "api/admin/analytics/roles/{roleName}/users",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roleName",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "EndImpersonation",
+    "RelativePath": "api/admin/end-impersonation",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "ImpersonateUser",
+    "RelativePath": "api/admin/impersonate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.ImpersonateUserRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "CleanupExpiredLocks",
+    "RelativePath": "api/admin/maintenance/cleanup-expired-locks",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "CleanupExpiredSessions",
+    "RelativePath": "api/admin/maintenance/cleanup-expired-sessions",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "CreateRole",
+    "RelativePath": "api/admin/roles",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.CreateRoleRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "GetRoleHierarchy",
+    "RelativePath": "api/admin/roles/hierarchy",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "GetCriticalSecurityAlerts",
+    "RelativePath": "api/admin/security-alerts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "ResolveSecurityAlert",
+    "RelativePath": "api/admin/security-alerts/{alertId}/resolve",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "alertId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "ForceLogoutUser",
+    "RelativePath": "api/admin/users/{userId}/force-logout",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.ForceLogoutRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "LockUserAccount",
+    "RelativePath": "api/admin/users/{userId}/lock",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.LockAccountRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "AssignRoleToUser",
+    "RelativePath": "api/admin/users/{userId}/roles/{roleId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "roleId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "RemoveRoleFromUser",
+    "RelativePath": "api/admin/users/{userId}/roles/{roleId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "roleId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.AdminController",
+    "Method": "UnlockUserAccount",
+    "RelativePath": "api/admin/users/{userId}/unlock",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UnlockAccountRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.AnalyticsController",
+    "Method": "GetBookingTrend",
+    "RelativePath": "api/Analytics/booking-trend",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.AnalyticsController",
+    "Method": "GetDashboardSummary",
+    "RelativePath": "api/Analytics/dashboard-summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.AnalyticsController",
+    "Method": "GetAlerts",
+    "RelativePath": "api/Analytics/kpi-alerts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Models.KpiAlert, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.AnalyticsController",
+    "Method": "GetWorkerDemandForecast",
+    "RelativePath": "api/Analytics/worker-demand-forecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.AnalyticsController",
+    "Method": "GetWorkerJobAcceptanceRate",
+    "RelativePath": "api/Analytics/worker-job-acceptance-rate",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.Controllers.BookingApiController",
+    "Method": "Get",
+    "RelativePath": "api/BookingApi/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.Controllers.BookingApiController",
+    "Method": "GetAll",
+    "RelativePath": "api/BookingApi/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.Controllers.BookingApiController",
+    "Method": "CreateBooking",
+    "RelativePath": "api/BookingApi/create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.DTOs.BookingRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.CapacityPlanningController",
+    "Method": "AssignWorker",
+    "RelativePath": "api/CapacityPlanning/AssignWorker",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.SkillAssignmentRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.CapacityPlanningController",
+    "Method": "GetSkillAllocations",
+    "RelativePath": "api/CapacityPlanning/SkillAllocations",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.ComplianceController",
+    "Method": "AddCertificate",
+    "RelativePath": "api/Compliance",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "certDto",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.CertificationsDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.ComplianceController",
+    "Method": "GetCertificates",
+    "RelativePath": "api/Compliance/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.DocumentController",
+    "Method": "Delete",
+    "RelativePath": "api/Document/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.DocumentController",
+    "Method": "Download",
+    "RelativePath": "api/Document/Download/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.DocumentController",
+    "Method": "ListDocuments",
+    "RelativePath": "api/Document/List",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.DocumentController",
+    "Method": "Upload",
+    "RelativePath": "api/Document/Upload",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "WorkerId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Type",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "File",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.EquipmentController",
+    "Method": "GetAll",
+    "RelativePath": "api/Equipment",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.EquipmentDto, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.EquipmentController",
+    "Method": "Add",
+    "RelativePath": "api/Equipment",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "item",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.EquipmentDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.EquipmentDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.EquipmentController",
+    "Method": "Update",
+    "RelativePath": "api/Equipment/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "item",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.EquipmentDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.EquipmentDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.EquipmentController",
+    "Method": "Delete",
+    "RelativePath": "api/Equipment/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.EquipmentController",
+    "Method": "GetByWorker",
+    "RelativePath": "api/Equipment/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.EquipmentDto, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "CheckDevice",
+    "RelativePath": "api/identity/check-device",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.CheckDeviceRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "DisableTotp",
+    "RelativePath": "api/identity/disable-totp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.DisableTotpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "EnableTotp",
+    "RelativePath": "api/identity/enable-totp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.EnableTotpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "GenerateBackupCodes",
+    "RelativePath": "api/identity/generate-backup-codes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "Login",
+    "RelativePath": "api/identity/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "LoginWithBackupCode",
+    "RelativePath": "api/identity/login-backup-code",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.LoginBackupCodeRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "Logout",
+    "RelativePath": "api/identity/logout",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "GetMyDevices",
+    "RelativePath": "api/identity/my-devices",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "RefreshToken",
+    "RelativePath": "api/identity/refresh-token",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "Register",
+    "RelativePath": "api/identity/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.RegisterRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "RegisterDevice",
+    "RelativePath": "api/identity/register-device",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.RegisterDeviceRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "SendOtp",
+    "RelativePath": "api/identity/send-otp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.OtpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "SetupTotp",
+    "RelativePath": "api/identity/setup-totp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.SetupTotpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "GetTotpStatus",
+    "RelativePath": "api/identity/totp-status",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "VerifyOtp",
+    "RelativePath": "api/identity/verify-otp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.VerifyOtpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.IdentityController",
+    "Method": "VerifyTotp",
+    "RelativePath": "api/identity/verify-totp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.DTOs.VerifyTotpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.Controllers.JobAssignmentApiController",
+    "Method": "GetAll",
+    "RelativePath": "api/jobassignments",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.OperationsController",
+    "Method": "EmergencyResponse",
+    "RelativePath": "api/Operations/Emergency",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "emergency",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.EmergencyDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.OperationsController",
+    "Method": "GetLastEmergency",
+    "RelativePath": "api/Operations/Emergency/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.OperationsController",
+    "Method": "GetHeatmap",
+    "RelativePath": "api/Operations/Heatmap",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "heatMap",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.HeatMapRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.OperationsController",
+    "Method": "Notify",
+    "RelativePath": "api/Operations/Notify",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "notification",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.NotificationDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.OperationsController",
+    "Method": "UpdateGpsLocation",
+    "RelativePath": "api/Operations/TrackGPS",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "gpsUpdate",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.GpsUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.OperationsController",
+    "Method": "TrackGPS",
+    "RelativePath": "api/Operations/TrackGPS/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.OperationsController",
+    "Method": "GetNotificationHistory",
+    "RelativePath": "api/Operations/Worker/{workerId}/Notifications",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.PredictionController",
+    "Method": "GetChurnCustomer",
+    "RelativePath": "api/Prediction/churn-customer",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.ChurnCustomerDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.PredictionController",
+    "Method": "GetFutureOrderValue",
+    "RelativePath": "api/Prediction/future-order-value",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.FutureOrderValueDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.PredictionController",
+    "Method": "GetModels",
+    "RelativePath": "api/Prediction/models",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.PredictionModelDto, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.PredictionController",
+    "Method": "GetTopCustomer",
+    "RelativePath": "api/Prediction/top-customer",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.TopCustomerDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.Controllers.PricingApiController",
+    "Method": "CalculatePrice",
+    "RelativePath": "api/PricingApi/calculate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "query",
+        "Type": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.DTOs.PriceQueryDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.ReportingController",
+    "Method": "GetBookingsPerMonth",
+    "RelativePath": "api/Reporting/bookings-per-month",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.MonthlyBookingDto, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.ReportingController",
+    "Method": "Distribute",
+    "RelativePath": "api/Reporting/distribute",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.ReportDistributionRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.ReportingController",
+    "Method": "GetDistributionPdf",
+    "RelativePath": "api/Reporting/distribute/pdf",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "fromDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "toDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.ReportingController",
+    "Method": "GenerateReport",
+    "RelativePath": "api/Reporting/generate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "query",
+        "Type": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.ReportQueryDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.ReportingController",
+    "Method": "GetReports",
+    "RelativePath": "api/Reporting/reports",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Models.Report, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.ReportingController",
+    "Method": "ShareChart",
+    "RelativePath": "api/Reporting/share-chart",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "chartName",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.ResourceScheduleController",
+    "Method": "GetAvailableSchedules",
+    "RelativePath": "api/ResourceSchedule/Available",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.RulesApiController",
+    "Method": "EvaluateRules",
+    "RelativePath": "api/RulesApi/evaluate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.DTOs.BookingRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.ScheduleConflictController",
+    "Method": "Add",
+    "RelativePath": "api/ScheduleConflict",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "conflict",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.Models.ScheduleConflict",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.ScheduleConflictController",
+    "Method": "GetConflicts",
+    "RelativePath": "api/ScheduleConflict/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "GetAvailableSlots",
+    "RelativePath": "api/SchedulingApi/available-slots",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "input",
+        "Type": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.DTOs.ScheduleInputDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "GetRegions",
+    "RelativePath": "api/SchedulingApi/regions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "ScheduleJob",
+    "RelativePath": "api/SchedulingApi/schedule-job",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IntelligentBookingEngine.DTOs.ScheduleRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "GetScheduledJobsCount",
+    "RelativePath": "api/SchedulingApi/scheduled-jobs/count",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "GetServices",
+    "RelativePath": "api/SchedulingApi/services",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "GetWaitlist",
+    "RelativePath": "api/SchedulingApi/waitlist",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "GetWaitlistCount",
+    "RelativePath": "api/SchedulingApi/waitlist/count",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Modules.IntelligentBookingEngine.Controllers.SchedulingApiController",
+    "Method": "PromoteWaitlist",
+    "RelativePath": "api/SchedulingApi/waitlist/promote/{id}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "GetAccountSecurityStatus",
+    "RelativePath": "api/security/account-status",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "GetActiveSessions",
+    "RelativePath": "api/security/active-sessions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "GetSecurityAnalytics",
+    "RelativePath": "api/security/analytics",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "ChangePassword",
+    "RelativePath": "api/security/change-password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.ChangePasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "CheckPasswordBreach",
+    "RelativePath": "api/security/check-password-breach",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.CheckPasswordBreachRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "InitiateEmergencyLockdown",
+    "RelativePath": "api/security/emergency-lockdown",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.EmergencyLockdownRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "LogoutAllDevices",
+    "RelativePath": "api/security/logout-all-devices",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "GetPasswordHistory",
+    "RelativePath": "api/security/password-history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "RevokeSession",
+    "RelativePath": "api/security/revoke-session/{sessionId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sessionId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "RotateBackupCodes",
+    "RelativePath": "api/security/rotate-backup-codes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "RotateTotpSecret",
+    "RelativePath": "api/security/rotate-totp-secret",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "GetSecurityAlerts",
+    "RelativePath": "api/security/security-alerts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "SetSecurityQuestion",
+    "RelativePath": "api/security/security-question",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SetSecurityQuestionRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "GetSecurityQuestion",
+    "RelativePath": "api/security/security-question",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.SecurityController",
+    "Method": "VerifySecurityAnswer",
+    "RelativePath": "api/security/verify-security-answer",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.VerifySecurityAnswerRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.SystemHealthController",
+    "Method": "GetMetrics",
+    "RelativePath": "api/SystemHealth/metrics",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.AnalyticsMonitoring.DTOs.SystemMetricDto, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.SystemHealthController",
+    "Method": "GetResponseTime",
+    "RelativePath": "api/SystemHealth/response-time",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Int64",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.SystemHealthController",
+    "Method": "GetSlaAlert",
+    "RelativePath": "api/SystemHealth/sla-alert",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.AnalyticsMonitoring.Controllers.SystemHealthController",
+    "Method": "GetWorkersNeeded",
+    "RelativePath": "api/SystemHealth/workers-needed",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Int32",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.TierController",
+    "Method": "GetTier",
+    "RelativePath": "api/Tier/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.TierEvaluationDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.TierController",
+    "Method": "EvaluateTier",
+    "RelativePath": "api/Tier/{workerId}/evaluate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.TierEvaluationDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.TipsController",
+    "Method": "Add",
+    "RelativePath": "api/Tips",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tipDto",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.TipDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.TipDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.TipsController",
+    "Method": "GetByWorker",
+    "RelativePath": "api/Tips/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.TipDto, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.TipsController",
+    "Method": "GetTotalByWorker",
+    "RelativePath": "api/Tips/total/{workerId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.TipTotalDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.TravelOptimizationController",
+    "Method": "EstimateTravelTime",
+    "RelativePath": "api/TravelOptimization/EstimateTravelTime",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "workerId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "fromLat",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "fromLng",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "toLat",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "toLng",
+        "Type": "System.Double",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.TravelOptimizationController",
+    "Method": "StoreOptimization",
+    "RelativePath": "api/TravelOptimization/StoreTravelOptimization",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.DTOs.TravelOptimizationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UserDirectoryController",
+    "Method": "GetUsers",
+    "RelativePath": "api/user-directory",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "search",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "role",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "includeInactive",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UserDirectoryController",
+    "Method": "GetUser",
+    "RelativePath": "api/user-directory/{userId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UserDirectoryController",
+    "Method": "GetUserPermissions",
+    "RelativePath": "api/user-directory/{userId}/permissions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UserDirectoryController",
+    "Method": "GetUserSecurityAlerts",
+    "RelativePath": "api/user-directory/{userId}/security-alerts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UserDirectoryController",
+    "Method": "GetUserSessions",
+    "RelativePath": "api/user-directory/{userId}/sessions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UserDirectoryController",
+    "Method": "SearchUsers",
+    "RelativePath": "api/user-directory/search",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CleanSyncPro.Backend.Modules.IdentityAccessManagement.Controllers.UserSearchRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.VerificationController",
+    "Method": "ClassifyDocument",
+    "RelativePath": "api/Verification/Classify",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "WorkerId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "DocumentType",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "DocumentFile",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "UploadedOn",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "Document",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.WorkerController",
+    "Method": "GetAllWorkers",
+    "RelativePath": "api/Worker",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.WorkerController",
+    "Method": "GetWorker",
+    "RelativePath": "api/Worker/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Modules.WorkerManagement.Controllers.WorkerController",
+    "Method": "UpdateWorker",
+    "RelativePath": "api/Worker/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "worker",
+        "Type": "CleanSyncPro.Backend.Modules.WorkerManagement.Models.Worker",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CleanSyncPro.Backend.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[CleanSyncPro.Backend.WeatherForecast, CleanSyncPro.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

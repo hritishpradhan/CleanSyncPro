@@ -1,0 +1,37 @@
+﻿/* customerReviews.css */
+
+.review-section {
+    background-color: #1e2a3a;
+    border-radius: 10px;
+    padding: 2rem;
+    color: #ffffff;
+    max-width: 900px;
+    margin: auto;
+}
+
+    .review-section h2 {
+        text-align: center;
+        color: #00c8ff;
+        margin-bottom: 2rem;
+    }
+
+.review-card {
+    background-color: #2c3e50;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease-in-out;
+}
+
+    .review-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .review-card .card-body {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .review-card strong {
+        color: #00c8ff;
+    }

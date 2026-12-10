@@ -1,0 +1,29 @@
+﻿@model CleanSyncPro.Frontend.ViewModels.WorkerManagement.WorkerTierViewModel
+
+@{
+    ViewData["Title"] = "Worker Tier Evaluator";
+}
+
+<h2>Tier Evaluation</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (Model != null)
+{
+    <div class="card p-3 mb-4">
+        <h5>Current Tier: <strong>@(Model.CurrentTier ?? "Not Available")</strong></h5>
+        <h5>Recommended Tier: <strong>@(Model.RecommendedTier ?? "Not Available")</strong></h5>
+        <p><strong>Reason:</strong> @(Model.Reason ?? "Not Provided")</p>
+    </div>
+
+    <hr />
+
+   
+}
